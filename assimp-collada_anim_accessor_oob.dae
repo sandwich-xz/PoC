@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset><up_axis>Y_UP</up_axis></asset>
+  <library_geometries>
+    <geometry id="g" name="g">
+      <mesh>
+        <source id="pos">
+          <float_array id="pos-array" count="9">0 0 0 1 0 0 0 1 0</float_array>
+          <technique_common>
+            <accessor source="#pos-array" count="3" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="verts"><input semantic="POSITION" source="#pos"/></vertices>
+        <triangles count="1">
+          <input semantic="VERTEX" source="#verts" offset="0"/>
+          <p>0 1 2</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_animations>
+    <animation id="a">
+      <source id="times">
+        <float_array id="times-array" count="2">0 1</float_array>
+        <technique_common>
+          <accessor source="#times-array" count="2" stride="1"><param name="TIME" type="float"/></accessor>
+        </technique_common>
+      </source>
+      <source id="values">
+        <float_array id="values-array" count="3">0 0 0</float_array>
+        <technique_common>
+          <accessor source="#values-array" count="2" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor>
+        </technique_common>
+      </source>
+      <sampler id="s">
+        <input semantic="INPUT" source="#times"/>
+        <input semantic="OUTPUT" source="#values"/>
+      </sampler>
+      <channel source="#s" target="n/translate"/>
+    </animation>
+  </library_animations>
+  <library_visual_scenes>
+    <visual_scene id="vs">
+      <node id="n" name="n"><translate sid="translate">0 0 0</translate><instance_geometry url="#g"/></node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#vs"/></scene>
+</COLLADA>
