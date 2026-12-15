@@ -1,0 +1,7 @@
+#version 450
+#extension GL_EXT_long_vector : enable
+void main() {
+    vector<float> y;
+    vec4 f;
+    f = y;
+}
