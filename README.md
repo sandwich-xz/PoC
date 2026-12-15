@@ -211,6 +211,15 @@ Build with `-fsanitize=address -g`, run `sws_scale()` with exact-size planes.
 | `haproxy-qpack_poc_gh3302_public.bin` + `haproxy-qpack_ub_5b.bin` | QPACK GH-3302 |
 | `protobuf-textformat_anyofany_2000.txt` + `protobuf-textformat_anyofany_6000.txt` | TextFormat Any recursion |
 
+## Subversion / FreeRADIUS / GnuTLS
+
+| file | triggers |
+|---|---|
+| `svn-dumpfile-v1_poc_B_v1neg.dump` | dumpfile v1 negative derived content length heap overflow |
+| `freeradius-eapfast-pac_poc_148.bin` | EAP-FAST PAC opaque stack overwrite |
+| `gnutls-privkey-openssl_poc_p0_trunc_header.pem` | truncated DEK-Info header (original PoC) |
+| `gnutls-privkey-openssl_poc_p1_trunc_hex.pem` | truncated DEK-Info hex (sibling PoC) |
+
 ## Disclaimer
 
 Inputs only; no exploit code, no weaponization. Some entries are sanitizer-only
