@@ -187,6 +187,30 @@ Build with `-fsanitize=address -g`, run `sws_scale()` with exact-size planes.
 | `control_valid.comp` | valid control shader |
 | `poc_validate_comp_overflow.zip` | glslangValidator reproducer archive |
 
+## ICU / Leptonica / net-snmp / krb5 / Wireshark
+
+| file | triggers |
+|---|---|
+| `icu-genrb-keypool_pocA_tablekey.txt` | genrb table key pool overflow |
+| `icu-genrb-keypool_pocB_translit.txt` | genrb transliterator key overflow |
+| `icu-genrb-keypool_pocC_dependency.txt` | genrb dependency key overflow |
+| `icu-genrb-keypool_pocD_key_200000.txt` | genrb long key (200000 chars) |
+| `leptonica-fpix-rop_poc_1x1.fpix` + `leptonica-fpix-rop_poc_min.c` | fpixRasterop 1x1 OOB (harness) |
+| `netsnmp-import_VALID-MIB.txt` + `netsnmp-import_chain20000.tar.gz` | MIB import recursion stack overflow |
+| `krb5-db2_db_orig2.bin` + `krb5-db2_db_sib2.bin` + `krb5-db2_gen_poc.py` | db2 btree cross-endian page OOB |
+| `wireshark-gob_gob_min.pcap` + `wireshark-gob_array_int.pcap` | Gob dissector NULL write |
+
+## YARA (VM) / Redis / OpenSSL / HAProxy / protobuf
+
+| file | triggers |
+|---|---|
+| `yara-vmstack_set.yarc` + `yara-vmstack_v_call.yar` | YARA VM stack set OOB |
+| `yara-vmstack_v_call_patched.yarc` + `yara-vmstack_disabled.yarc` | YARA VM stack variants |
+| `redis-cluster-ping_rl_poc.py` | cluster PING ext OOB |
+| `openssl-pkcs7_ts-noecontent.tsr` + `openssl-pkcs7_gen_ts.py` | PKCS7 content residual |
+| `haproxy-qpack_poc_gh3302_public.bin` + `haproxy-qpack_ub_5b.bin` | QPACK GH-3302 |
+| `protobuf-textformat_anyofany_2000.txt` + `protobuf-textformat_anyofany_6000.txt` | TextFormat Any recursion |
+
 ## Disclaimer
 
 Inputs only; no exploit code, no weaponization. Some entries are sanitizer-only
