@@ -1,0 +1,2 @@
+﻿hello world
+vim: set spell spelllang=xx:

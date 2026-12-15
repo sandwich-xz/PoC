@@ -135,6 +135,58 @@ Build with `-fsanitize=address -g`, run `sws_scale()` with exact-size planes.
 | `hdf5-sinfo_bigcount.h5` | sinfo segment count OOB |
 | `blender-embedded-collection_poc.blend` | embedded collection NULL deref |
 
+## YARA (additional)
+
+| file | triggers |
+|---|---|
+| `yara-repeat-end_oob.yarc` | REPEAT_END fiber sync OOB (compiled rule) |
+| `yara-truncated-operand_trunc_operand.yarc` | truncated operand OOB (compiled rule) |
+
+## qpdf / Ghostscript / libxslt
+
+| file | triggers |
+|---|---|
+| `qpdf-nested-objstm-chain.pdf` | nested ObjStm chain recursion (GHSA-3v42-h8mj-8q3h) |
+| `ghostscript-indexed-nan_oob.pdf` | Indexed colour space NaN index OOB |
+| `libxslt-profiler_poc.xsl` + `libxslt-profiler_doc.xml` | pretty_templ_match OOB under --profile (77d114fe incomplete) |
+
+## poppler / dnsmasq / rpm / 7zip / radare2
+
+| file | triggers |
+|---|---|
+| `poppler-splashclip-yMaxAA_overflow.pdf` | SplashClip yMaxAA overflow |
+| `poppler-splashclip-tiling-pattern_stackexhaust.pdf` | nested tiling pattern recursion stack exhaustion |
+| `dnsmasq-empty-dhcp-option_poc_t1_58.conf` | empty dhcp-option 58 value NULL deref |
+| `dnsmasq-empty-dhcp-option_dhcp_discover.py` | DHCP DISCOVER trigger for the above |
+| `rpm-legacy-header-tag_poc.rpm` | legacy header tag type confusion |
+| `7zip-cab-cross-volume_poc1_lzx_then_mszip_v1.cab` + `..._v2.cab` | CAB cross-volume method confusion |
+| `radare2-iso9660-susp-sl_oob.img` | ISO9660/SUSP SL component length OOB |
+
+## Git (additional) / Arrow / FLAC
+
+| file | triggers |
+|---|---|
+| `git-sparse-index_crafted` | sparse-index entry_count mismatch NULL deref |
+| `arrow-splitwhitespace_poc.bin` | SplitWhitespace OOB |
+| `flac-foreign-metadata_poc_new.wav` + `flac-foreign-metadata_gen_rf64.py` | ds64 dataSize overflow |
+
+## Vim / Pillow (additional)
+
+| file | triggers |
+|---|---|
+| `vim-sug-empty-tree_victim.txt` | victim buffer for .sug empty tree NULL deref |
+| `pillow-readonly-core-write.pgm` | (existing) |
+
+## glslang
+
+| file | triggers |
+|---|---|
+| `poc1.comp` | long vector component overflow |
+| `poc2.comp` | long vector component overflow (variant) |
+| `poc3.comp` | long vector component overflow (variant) |
+| `control_valid.comp` | valid control shader |
+| `poc_validate_comp_overflow.zip` | glslangValidator reproducer archive |
+
 ## Disclaimer
 
 Inputs only; no exploit code, no weaponization. Some entries are sanitizer-only
